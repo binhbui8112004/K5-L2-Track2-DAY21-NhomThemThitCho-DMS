@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 21 DMS — Phân công nhóm ThemThitCho</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+    }
+    .badge.info { border-color: rgba(56, 189, 248, 0.45); color: var(--accent); }
+    .badge.warn { border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+    .badge.ok { border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .progress-box {
+      min-width: 220px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      margin: 28px 0 14px;
+    }
+    .section-title span.num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Member Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
+    .card.dimmed { opacity: 0.35; }
+    .card.highlighted { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
+    .member-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .member-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .member-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-a { background: var(--accent-soft); color: var(--accent); }
+    .pill-b { background: var(--green-soft); color: var(--green); }
+    .pill-c { background: var(--purple-soft); color: var(--purple); }
+    .pill-d { background: var(--amber-soft); color: var(--amber); }
+
+    .phase-block {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .phase-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    .card li { margin-bottom: 5px; }
+
+    /* Timeline Checkpoints */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .checkpoint {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .cp-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cp-time {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .cp-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      flex: 1;
+    }
+    .cp-gate {
+      font-size: 12px;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .task-item.hidden { display: none; }
+    .task-item.done {
+      opacity: 0.65;
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-body { flex: 1; font-size: 13.5px; }
+    .task-owners {
+      display: inline-flex;
+      gap: 5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .owner-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      margin-top: 8px;
+    }
+    pre {
+      margin: 0;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 74px 11px 12px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.2px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Two-column tables / alerts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .alert {
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .alert.danger { background: var(--rose-soft); border-color: rgba(251, 113, 133, 0.4); }
+    .alert.warn { background: var(--amber-soft); border-color: rgba(251, 191, 36, 0.4); }
+    .alert strong { display: block; margin-bottom: 4px; }
+
+    @media print {
+      body { background: #fff; color: #111827; }
+      .filter-bar, .copy-btn, .progress-box { display: none !important; }
+      .card, .checkpoint, .hero { background: #fff; border-color: #d1d5db; color: #111827; }
+      .phase-block, .task-item, pre { background: #f8fafc; border-color: #e2e8f0; color: #111827; }
+      code { background: #f1f5f9; color: #0369a1; }
+      .card.dimmed { opacity: 1; }
+      .task-item.hidden { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge info">Repo: K5-L2-Track2-DAY21-NhomThemThitCho-DMS</span>
+            <span class="badge warn">Hạn nộp: 23:59 (UTC+7)</span>
+            <span class="badge ok">Tag: day21-submission</span>
+          </div>
+          <h1>Day 21 · Kế hoạch phân công nhóm (4 thành viên)</h1>
+          <p class="subtitle">
+            DMS Annotation &amp; Quality Lab — Lộ trình 3 giờ từ gán nhãn CVAT cục bộ, kiểm tra chất lượng trước/sau, đo đồng thuận overlap đến đóng gói nộp LMS.
+          </p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>Tiến độ checklist nhóm</span>
+            <strong id="progress-text">0 / 0</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <nav class="filter-bar" aria-label="Lọc theo thành viên">
+      <div class="filter-group">
+        <span class="filter-title">Xem việc của:</span>
+        <button class="tab-btn active" data-member="all">Tất cả (4 người)</button>
+        <button class="tab-btn" data-member="A">Bảo Long (A · Nhóm trưởng)</button>
+        <button class="tab-btn" data-member="B">Bình (B · Tôi)</button>
+        <button class="tab-btn" data-member="C">Ngọc (C)</button>
+        <button class="tab-btn" data-member="D">Hưng (D · Độc lập)</button>
+      </div>
+      <div class="filter-group">
+        <button class="btn-ghost" onclick="window.print()">In / Lưu PDF</button>
+        <button class="btn-ghost" id="reset-checks">Xóa dấu tick</button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: MEMBER CARDS -->
+    <h2 class="section-title"><span class="num">1</span> Phân vai chính &amp; trách nhiệm từng người</h2>
+    <section class="grid-4" id="member-cards">
+
+      <article class="card" data-card="A">
+        <div class="member-head">
+          <div>
+            <h3 class="member-name">Bảo Long</h3>
+            <div class="member-sub">Nhóm trưởng · Nộp LMS</div>
+          </div>
+          <span class="role-pill pill-a">Vai A + Reviewer</span>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 1 · Gán nhãn (~1h)</div>
+          <ul>
+            <li>Tạo task <code>--clips c1 --apply</code> (video <code>c1</code> + 3 ảnh tổng hợp + 1 ảnh thật LaPa quay nghiêng).</li>
+            <li>Gán nhãn state/event &amp; 50 landmark của <code>c1</code>.</li>
+            <li>Xuất <code>exports/before</code> (2 ZIP) gửi Bình.</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 2 · Review &amp; Chốt (~45p)</div>
+          <ul>
+            <li>Mở <code>reports/before/report.html</code>, lập <code>qc/review_log.csv</code> (≥ 3 flag đủ trạng thái, quyết định, bằng chứng).</li>
+            <li>Sửa lỗi <code>c1</code> trên CVAT, xuất <code>exports/after</code> gửi Bình.</li>
+            <li>Phân xử bất đồng giữa <code>c1</code> (A) và <code>c1-r2</code> (D), điền <code>qc/qc_form.csv</code>.</li>
+            <li>Kiểm tra tag <code>day21-submission</code> trên GitHub &amp; nộp link LMS.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" data-card="B">
+        <div class="member-head">
+          <div>
+            <h3 class="member-name">Bình (Tôi)</h3>
+            <div class="member-sub">Chủ repo fork <code>binhbui8112004</code></div>
+          </div>
+          <span class="role-pill pill-b">Vai B + Data Eng / QC</span>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 1 · Gán nhãn (~1h)</div>
+          <ul>
+            <li>Mời các bạn vào repo fork (hoặc nhận ZIP tập trung).</li>
+            <li>Tạo task <code>--clips c2 --apply</code> (video <code>c2</code> + 3 ảnh tổng hợp + 1 ảnh thật LaPa bị che).</li>
+            <li>Gán nhãn <code>c2</code>, xuất <code>exports/before</code> (2 ZIP).</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 2 · QC &amp; Git (~45p)</div>
+          <ul>
+            <li>Gom 6 ZIP <code>before</code> → làm sạch <code>&lt;owner&gt;</code>/<code>&lt;assignee&gt;</code> → chạy <code>normalize</code> + <code>check</code> (<code>reports/before</code>).</li>
+            <li>Sửa lỗi <code>c2</code> → gom 6 ZIP <code>after</code> + 2 ZIP <code>overlap</code> (cũng làm sạch XML).</li>
+            <li>Chạy <code>normalize</code>, <code>check</code>, <code>compare --intersect</code>, <code>qc</code>.</li>
+            <li>Gom <code>submission/</code>, commit, push &amp; gắn tag <code>day21-submission</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" data-card="C">
+        <div class="member-head">
+          <div>
+            <h3 class="member-name">Ngọc</h3>
+            <div class="member-sub">Report &amp; Tài liệu nộp</div>
+          </div>
+          <span class="role-pill pill-c">Vai C + Report</span>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 1 · Gán nhãn (~1h)</div>
+          <ul>
+            <li>Tạo task <code>--clips c3 --apply</code> (video <code>c3</code> + 3 ảnh tổng hợp + 1 ảnh thật LaPa há miệng/biểu cảm mạnh).</li>
+            <li>Gán nhãn state/event &amp; 50 landmark của <code>c3</code>.</li>
+            <li>Xuất <code>exports/before</code> (2 ZIP) gửi Bình.</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 2 · Sửa &amp; Viết báo cáo (~45p)</div>
+          <ul>
+            <li>Sửa lỗi <code>c3</code> trên CVAT theo kết quả review, xuất <code>exports/after</code> gửi Bình.</li>
+            <li>Viết <code>submission/report.md</code> (1–2 trang: ca khó, số liệu before/after theo từng tầng, phân xử, hạn chế).</li>
+            <li>Viết <code>submission/README.md</code> (lệnh chạy lại, version CVAT/toolkit/guideline, bảng đóng góp 4 người).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" data-card="D">
+        <div class="member-head">
+          <div>
+            <h3 class="member-name">Hưng</h3>
+            <div class="member-sub">Annotator độc lập <code>c1 -r2</code></div>
+          </div>
+          <span class="role-pill pill-d">Vai D + Hỗ trợ QC</span>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 1 · Gán độc lập (~1h)</div>
+          <ul>
+            <li>Chạy <code>--clips c1 --replica 2 --apply</code> (tạo 2 task đuôi <code>-r2</code>: video <code>c1</code> + <strong>3 ảnh tổng hợp</strong>, không có ảnh thật).</li>
+            <li><strong>Tuyệt đối không xem</strong> bài của Bảo Long (A) trước khi xuất xong.</li>
+            <li>Xuất <code>export --replica 2 --out exports/overlap</code> (2 ZIP) gửi Bình.</li>
+          </ul>
+        </div>
+        <div class="phase-block">
+          <div class="phase-title">Giai đoạn 2 · Phân xử (~30p)</div>
+          <ul>
+            <li>Sau khi Bình chạy <code>compare --intersect</code>, cùng Bảo Long rà các frame/điểm bất đồng giữa A và D.</li>
+            <li>Ghi nhận các ca khó &amp; lý do phân xử gửi Ngọc đưa vào <code>report.md</code>.</li>
+            <li>Rà soát checklist tệp trước khi gắn tag nộp bài.</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- SECTION 2: CHECKPOINTS & COMMANDS -->
+    <h2 class="section-title"><span class="num">2</span> Lộ trình 6 mốc (Checkpoints) &amp; Lệnh cần chạy</h2>
+    <section class="timeline">
+
+      <!-- Mốc 1 -->
+      <div class="checkpoint">
+        <div class="cp-head">
+          <span class="cp-time">0:00 – 0:15</span>
+          <h3 class="cp-title">Mốc 1 · Setup CVAT, kiểm tra môi trường &amp; thử E1–E4</h3>
+          <span class="cp-gate">Gate: 0 FAIL · [PASS] CVAT auth</span>
+        </div>
+        <div class="task-list">
+          <label class="task-item" data-owners="A,B,C,D">
+            <input type="checkbox" data-id="cp1-setup" />
+            <div class="task-body">
+              <span class="task-owners">
+                <span class="owner-tag pill-a">A</span><span class="owner-tag pill-b">B</span><span class="owner-tag pill-c">C</span><span class="owner-tag pill-d">D</span>
+              </span>
+              <span class="task-text">Clone fork về máy, cấu hình <code>git config user.email</code> dùng email <code>noreply</code>, giải nén gói <code>day21-gXX-package.zip</code>, điền token CVAT vào <code>.env</code>, chạy <code>prepare</code> và <code>preflight</code>.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp1-cmd1">Copy</button>
+                <pre><code id="cp1-cmd1">python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21
+python -m dms_lab preflight --config config/lab.yaml --cvat on</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="A,B,C,D">
+            <input type="checkbox" data-id="cp1-tasks" />
+            <div class="task-body">
+              <span class="task-owners">
+                <span class="owner-tag pill-a">A</span><span class="owner-tag pill-b">B</span><span class="owner-tag pill-c">C</span><span class="owner-tag pill-d">D</span>
+              </span>
+              <span class="task-text">Chạy dry-run trước, đọc danh sách 2 task, rồi mới thêm <code>--apply</code> theo đúng clip được phân. Làm nhanh bài thử E1–E4 để nắm thao tác group, outside/occluded và keyframe.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp1-cmd2">Copy</button>
+                <pre><code id="cp1-cmd2"># Bảo Long (A): python -m dms_lab create-tasks --clips c1 --apply
+# Bình (B):     python -m dms_lab create-tasks --clips c2 --apply
+# Ngọc (C):     python -m dms_lab create-tasks --clips c3 --apply
+# Hưng (D):     python -m dms_lab create-tasks --clips c1 --replica 2 --apply</code></pre>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mốc 2 -->
+      <div class="checkpoint">
+        <div class="cp-head">
+          <span class="cp-time">0:15 – 1:15</span>
+          <h3 class="cp-title">Mốc 2 · Gán nhãn CVAT vòng 1 (State/Event + 50 Landmark + LaPa)</h3>
+          <span class="cp-gate">Gate: Save trên CVAT · D có 2 task -r2</span>
+        </div>
+        <div class="task-list">
+          <label class="task-item" data-owners="A">
+            <input type="checkbox" data-id="cp2-a" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-a">Bảo Long (A)</span></span>
+              <span class="task-text">Gán <code>c1</code> (video 16s + 3 ảnh tổng hợp + 1 ảnh thật LaPa mặt quay nghiêng; đối chiếu tâm mặt trong <code>data/README_day21-gXX.md</code>). Save trên CVAT.</span>
+            </div>
+          </label>
+          <label class="task-item" data-owners="B">
+            <input type="checkbox" data-id="cp2-b" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-b">Bình (B)</span></span>
+              <span class="task-text">Gán <code>c2</code> (video 16s + 3 ảnh tổng hợp + 1 ảnh thật LaPa bị che). Giữ 1 track <code>face_state</code> và cùng 1 <code>group</code> cho 7 cụm skeleton + box <code>face</code>. Save trên CVAT.</span>
+            </div>
+          </label>
+          <label class="task-item" data-owners="C">
+            <input type="checkbox" data-id="cp2-c" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-c">Ngọc (C)</span></span>
+              <span class="task-text">Gán <code>c3</code> (video 16s + 3 ảnh tổng hợp + 1 ảnh thật LaPa há miệng/biểu cảm mạnh). Dùng <code>unknown</code> + <code>review_reason</code> khi thiếu bằng chứng. Save trên CVAT.</span>
+            </div>
+          </label>
+          <label class="task-item" data-owners="D">
+            <input type="checkbox" data-id="cp2-d" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-d">Hưng (D)</span></span>
+              <span class="task-text">Gán độc lập <code>c1-r2</code> (video <code>c1</code> + 3 ảnh tổng hợp). Không hỏi đáp án hoặc xem màn hình của Bảo Long trong suốt quá trình gán. Save trên CVAT.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mốc 3 -->
+      <div class="checkpoint">
+        <div class="cp-head">
+          <span class="cp-time">1:15 – 1:35</span>
+          <h3 class="cp-title">Mốc 3 · Export annotations-only (before), gom 6 ZIP &amp; Check lần 1</h3>
+          <span class="cp-gate">Gate: reports/before/ đủ 3 clip, 12 ảnh</span>
+        </div>
+        <div class="task-list">
+          <label class="task-item" data-owners="A,B,C">
+            <input type="checkbox" data-id="cp3-exp" />
+            <div class="task-body">
+              <span class="task-owners">
+                <span class="owner-tag pill-a">A</span><span class="owner-tag pill-b">B</span><span class="owner-tag pill-c">C</span>
+              </span>
+              <span class="task-text">Mỗi người tự export (không kèm ảnh), chạy tự kiểm trên máy mình, sau đó Bảo Long và Ngọc gửi 2 ZIP của mình cho Bình qua kênh riêng (Zalo/Drive nội bộ, không đẩy lên GitHub).</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp3-cmd1">Copy</button>
+                <pre><code id="cp3-cmd1">python -m dms_lab export --out exports/before
+python -m dms_lab normalize --input exports/before --out work/before
+python -m dms_lab check --input work/before --out reports/before</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="B">
+            <input type="checkbox" data-id="cp3-merge" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-b">Bình (B)</span></span>
+              <span class="task-text">Chép đủ 6 ZIP (3 state + 3 landmark) vào <code>exports/before/</code>, kiểm tra xóa email/tên thật trong <code>&lt;owner&gt;</code>/<code>&lt;assignee&gt;</code> của <code>annotations.xml</code>, rồi chạy <code>normalize</code> + <code>check</code> gộp (không được còn dòng <code>NOTE "not in these exports"</code>). Gửi <code>reports/before/</code> cho Bảo Long &amp; Ngọc.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mốc 4 -->
+      <div class="checkpoint">
+        <div class="cp-head">
+          <span class="cp-time">1:35 – 2:15</span>
+          <h3 class="cp-title">Mốc 4 · Review flag, Sửa nhãn trên CVAT &amp; Export after</h3>
+          <span class="cp-gate">Gate: ≥ 3 dòng review_log.csv · reports/after/</span>
+        </div>
+        <div class="task-list">
+          <label class="task-item" data-owners="A">
+            <input type="checkbox" data-id="cp4-rev" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-a">Bảo Long (A)</span></span>
+              <span class="task-text">Mở <code>reports/before/report.html</code>, tạo <code>qc/review_log.csv</code> từ <code>reports/before/issues.csv</code>. Xem ít nhất 3 flag khác nhau, điền đủ <code>status</code> (<code>confirmed</code> / <code>fixed</code> / <code>false_positive</code> / <code>unresolved</code>), <code>decision</code> và <code>evidence_ref</code>.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp4-cmd1">Copy</button>
+                <pre><code id="cp4-cmd1">New-Item -ItemType Directory -Force -Path 'qc' | Out-Null
+Copy-Item -LiteralPath 'reports/before/issues.csv' -Destination 'qc/review_log.csv'</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="A,B,C">
+            <input type="checkbox" data-id="cp4-fix" />
+            <div class="task-body">
+              <span class="task-owners">
+                <span class="owner-tag pill-a">A</span><span class="owner-tag pill-b">B</span><span class="owner-tag pill-c">C</span>
+              </span>
+              <span class="task-text">Mỗi người tự sửa lỗi thật của clip mình sở hữu trên CVAT (mở theo <code>clip_id</code> + frame hoặc tên ảnh), Save và export ra thư mục mới <code>exports/after</code>. Long &amp; Ngọc gửi 4 ZIP mới cho Bình.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp4-cmd2">Copy</button>
+                <pre><code id="cp4-cmd2">python -m dms_lab export --out exports/after</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="B">
+            <input type="checkbox" data-id="cp4-check" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-b">Bình (B)</span></span>
+              <span class="task-text">Làm sạch XML của 6 ZIP trong <code>exports/after/</code>, chạy <code>normalize</code> + <code>check</code> tạo <code>work/after/</code> và <code>reports/after/</code>.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp4-cmd3">Copy</button>
+                <pre><code id="cp4-cmd3">python -m dms_lab normalize --input exports/after --out work/after
+python -m dms_lab check --input work/after --out reports/after</code></pre>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mốc 5 -->
+      <div class="checkpoint">
+        <div class="cp-head">
+          <span class="cp-time">2:15 – 2:35</span>
+          <h3 class="cp-title">Mốc 5 · Đo đồng thuận Overlap, Phân xử &amp; Điền phiếu QC</h3>
+          <span class="cp-gate">Gate: agreement.json · qc_form.csv · qc_summary.json</span>
+        </div>
+        <div class="task-list">
+          <label class="task-item" data-owners="D">
+            <input type="checkbox" data-id="cp5-d" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-d">Hưng (D)</span></span>
+              <span class="task-text">Xuất 2 ZIP bản độc lập <code>-r2</code> (nhớ làm sạch email/tên thật trong XML nếu có) và gửi cho Bình.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp5-cmd1">Copy</button>
+                <pre><code id="cp5-cmd1">python -m dms_lab export --replica 2 --out exports/overlap</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="B">
+            <input type="checkbox" data-id="cp5-cmp" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-b">Bình (B)</span></span>
+              <span class="task-text">Chạy <code>normalize</code> cho <code>exports/overlap</code>, chạy <code>compare --intersect</code> tạo <code>qc/agreement.json</code>, và sinh mẫu phiếu QC <code>qc/qc_form.csv</code>.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp5-cmd2">Copy</button>
+                <pre><code id="cp5-cmd2">python -m dms_lab normalize --input exports/overlap --out work/overlap
+python -m dms_lab compare --ref work/after --pred work/overlap --intersect --out qc/agreement.json
+python -m dms_lab qc --form-template qc/qc_form.csv</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="A,D,B">
+            <input type="checkbox" data-id="cp5-qc" />
+            <div class="task-body">
+              <span class="task-owners">
+                <span class="owner-tag pill-a">A</span><span class="owner-tag pill-d">D</span><span class="owner-tag pill-b">B</span>
+              </span>
+              <span class="task-text">Bảo Long &amp; Hưng phân xử các điểm bất đồng trên <code>c1</code>; Bảo Long điền <code>qc/qc_form.csv</code> (kết quả A1–A8, B1–B7 theo từng clip; ảnh thật <code>cNr</code> chỉ điền A6–A8). Bình tạo <code>qc/qc_input_before.yaml</code> &amp; <code>qc/qc_input_after.yaml</code> (mẫu số riêng từng tầng) rồi chạy lệnh chốt <code>qc_summary.json</code>.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp5-cmd3">Copy</button>
+                <pre><code id="cp5-cmd3">python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml --out qc/qc_summary.json</code></pre>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mốc 6 -->
+      <div class="checkpoint">
+        <div class="cp-head">
+          <span class="cp-time">2:35 – 3:00</span>
+          <h3 class="cp-title">Mốc 6 · Viết báo cáo, Gom submission/, Tag &amp; Nộp LMS</h3>
+          <span class="cp-gate">Gate: tag day21-submission trước 23:59</span>
+        </div>
+        <div class="task-list">
+          <label class="task-item" data-owners="C,D">
+            <input type="checkbox" data-id="cp6-rep" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-c">Ngọc (C)</span><span class="owner-tag pill-d">Hưng (D)</span></span>
+              <span class="task-text">Ngọc viết <code>submission/report.md</code> (1–2 trang: ca khó, số liệu before/after, cách phân xử, hạn chế) và <code>submission/README.md</code> (lệnh chạy lại, phiên bản CVAT/toolkit/guideline, bảng đóng góp). Hưng góp phần tổng hợp ca khó &amp; phân xử.</span>
+            </div>
+          </label>
+          <label class="task-item" data-owners="B">
+            <input type="checkbox" data-id="cp6-pack" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-b">Bình (B)</span></span>
+              <span class="task-text">Gom tệp vào <code>submission/</code> (chú ý <strong>không</strong> nhầm sang <code>submissions/</code>), rà danh sách tệp bằng <code>git diff --cached --name-only</code> (tuyệt đối không có ảnh/video/<code>.env</code>), commit, push và gắn tag <code>day21-submission</code>.</span>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copy="cp6-cmd1">Copy</button>
+                <pre><code id="cp6-cmd1">New-Item -ItemType Directory -Force -Path 'submission/manifest','submission/exports','submission/normalized','submission/qc' | Out-Null
+Copy-Item -LiteralPath 'data/manifests/clips.csv','data/manifests/frame_map.csv' -Destination 'submission/manifest'
+Copy-Item -LiteralPath 'exports/before','exports/after','exports/overlap' -Destination 'submission/exports' -Recurse -Force
+Copy-Item -Path 'work/after/*' -Destination 'submission/normalized' -Force
+Copy-Item -LiteralPath 'reports/before','reports/after' -Destination 'submission/qc' -Recurse -Force
+Copy-Item -LiteralPath 'qc/review_log.csv','qc/agreement.json','qc/qc_form.csv','qc/qc_summary.json' -Destination 'submission/qc'
+
+git add -- submission
+git diff --cached --name-only
+git commit -m "Day 21 submission"
+git push
+git tag day21-submission
+git push origin day21-submission</code></pre>
+              </div>
+            </div>
+          </label>
+          <label class="task-item" data-owners="A">
+            <input type="checkbox" data-id="cp6-lms" />
+            <div class="task-body">
+              <span class="task-owners"><span class="owner-tag pill-a">Bảo Long (A)</span></span>
+              <span class="task-text">Mở fork GitHub kiểm tra tag <code>day21-submission</code> đã trỏ đúng commit mới nhất chưa, sau đó nộp link repo fork public lên mục Day 21 trên LMS trước <strong>23:59 (UTC+7)</strong>.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 3: CHEATSHEET & WARNINGS -->
+    <h2 class="section-title"><span class="num">3</span> Nhắc nhanh Guideline v1.1 &amp; Quy tắc tránh mất điểm</h2>
+    <section class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0;font-size:16px;">Ngưỡng &amp; Luật gán nhãn cốt lõi</h3>
+        <table>
+          <thead>
+            <tr><th>Hạng mục</th><th>Quy tắc bắt buộc (30 fps)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mắt &amp; Tổng hợp</strong></td>
+              <td><code>open</code> (&lt;20% mí che), <code>half</code> (20–&lt;80%), <code>closed</code> (≥80%). Trái/phải <strong>theo ảnh</strong>. Một mắt <code>closed</code> + mắt kia <code>open/half</code> → <code>eye=unknown</code> + <code>review_reason=asymmetric</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ngưỡng Event</strong></td>
+              <td><code>eyes_closed</code> ≥ <strong>16 frame</strong> (&gt;0.5s); <code>yawn</code> ≥ <strong>30 frame</strong> (≥1s); <code>phone</code> ≥ <strong>30 frame</strong> (≥1s). Đặt <code>true</code> ở frame đầu, <code>false</code> ở <code>end+1</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Landmark (50 điểm)</strong></td>
+              <td>7 cụm + 1 box <code>face</code> (<code>role=driver</code>, <code>face_uid=&lt;clip_id&gt;-drv</code>) phải gộp <strong>cùng 1 group</strong>. Không xóa điểm, không đặt <code>(0,0)</code>; mất căn cứ → <code>outside</code> + <code>visibility_reason</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ảnh thật LaPa</strong></td>
+              <td>Chỉ gán <strong>1 mặt</strong> gần tọa độ trong <code>data/README_day21-gXX.md</code>. Điểm <code>outside</code> hoặc thiếu bị tính sai vị trí.</td>
+            </tr>
+            <tr>
+              <td><strong>Quyết định QC</strong></td>
+              <td>Hold (thiếu quyền/reference/critical unresolved) · Rework toàn lô (&gt;10% hoặc lỗi hệ thống) · Rework một phần (&gt;5%–10%) · Release (mọi tầng ≤5% &amp; đã review xong).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="alert danger">
+          <strong>Cảnh báo bảo mật &amp; vi phạm quy chế (0 điểm / Hold)</strong>
+          • Tuyệt đối <strong>không</strong> commit ảnh, video, <code>day21-gXX-package.zip</code>, file <code>.env</code> hoặc token CVAT lên repo public.<br/>
+          • Trước khi chạy <code>normalize</code> &amp; commit, mở <code>annotations.xml</code> trong từng ZIP và <strong>xóa tên thật/email</strong> trong thẻ <code>&lt;owner&gt;</code> hoặc <code>&lt;assignee&gt;</code> nếu CVAT tự ghi vào.<br/>
+          • Không tra nhãn gốc công khai của bộ LaPa để chép tọa độ.
+        </div>
+        <div class="alert warn">
+          <strong>Lưu ý kỹ thuật dễ nhầm khi nộp bài</strong>
+          • Thư mục nộp theo <code>SUBMISSION.md</code> là <code>submission/</code> (số ít), khác với thư mục <code>submissions/</code> có sẵn <code>.gitkeep</code> trong repo.<br/>
+          • Nếu phải sửa và nộp lại trước 23:59, nhớ chạy lại cả chuỗi <code>normalize</code>/<code>check</code>/<code>compare</code>/<code>qc</code>, push commit mới và ép tag: <code>git tag -f day21-submission &amp;&amp; git push --force origin day21-submission</code>.<br/>
+          • Bonus (+20đ, tối đa 2 hướng A–E ở <code>submission/bonus/</code>): chỉ làm sau khi hoàn thành xong 100% bài chính.
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;">Mẫu bảng đóng góp cho <code>submission/README.md</code></strong>
+            <button class="copy-btn" style="position:static;" data-copy="contrib-md">Copy Markdown</button>
+          </div>
+          <pre style="padding:10px 12px;"><code id="contrib-md">| Thành viên | Vai trò | Đóng góp |
+|---|---|---|
+| A — Bảo Long | Nhóm trưởng, Annotator c1, Reviewer/Adjudicator | Gán clip c1 + ảnh thật LaPa, review flag (`qc/review_log.csv`), phân xử bất đồng c1, điền `qc/qc_form.csv`, nộp bài LMS. |
+| B — Bình | Annotator c2, Data Engineer / QC | Gán clip c2, làm sạch ZIP, gom 6+2 ZIP chạy `normalize`/`check`/`compare`/`qc`, đóng gói `submission/` và gắn tag `day21-submission`. |
+| C — Ngọc | Annotator c3, Report | Gán clip c3, sửa lỗi sau review, viết `submission/report.md` và `submission/README.md`. |
+| D — Hưng | Annotator độc lập c1 (-r2), Hỗ trợ QC | Gán độc lập clip c1 + 3 ảnh tổng hợp (`-r2`), đối chiếu phân xử bất đồng c1 với A, tổng hợp ca khó cho báo cáo. |</code></pre>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'day21_dms_nhom_themthitcho_checks_v1';
+      const checkboxes = Array.from(document.querySelectorAll('.task-item input[type="checkbox"]'));
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const cards = Array.from(document.querySelectorAll('#member-cards .card'));
+      const taskItems = Array.from(document.querySelectorAll('.task-item'));
+      const progressText = document.getElementById('progress-text');
+      const progressFill = document.getElementById('progress-fill');
+
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (_) {
+        saved = {};
+      }
+
+      function updateProgress() {
+        const visibleTasks = taskItems.filter(el => !el.classList.contains('hidden'));
+        const checkedCount = visibleTasks.filter(el => el.querySelector('input').checked).length;
+        const total = visibleTasks.length;
+        progressText.textContent = `${checkedCount} / ${total}`;
+        const pct = total ? Math.round((checkedCount / total) * 100) : 0;
+        progressFill.style.width = pct + '%';
+      }
+
+      checkboxes.forEach(cb => {
+        const id = cb.dataset.id;
+        if (saved[id]) {
+          cb.checked = true;
+          cb.closest('.task-item').classList.add('done');
+        }
+        cb.addEventListener('change', () => {
+          saved[id] = cb.checked;
+          cb.closest('.task-item').classList.toggle('done', cb.checked);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (_) {}
+          updateProgress();
+        });
+      });
+
+      function applyFilter(member) {
+        tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.member === member));
+
+        cards.forEach(card => {
+          if (member === 'all') {
+            card.classList.remove('dimmed', 'highlighted');
+          } else {
+            const match = card.dataset.card === member;
+            card.classList.toggle('highlighted', match);
+            card.classList.toggle('dimmed', !match);
+          }
+        });
+
+        taskItems.forEach(item => {
+          if (member === 'all') {
+            item.classList.remove('hidden');
+          } else {
+            const owners = (item.dataset.owners || '').split(',');
+            item.classList.toggle('hidden', !owners.includes(member));
+          }
+        });
+
+        updateProgress();
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.member));
+      });
+
+      document.getElementById('reset-checks').addEventListener('click', () => {
+        saved = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest('.task-item').classList.remove('done');
+        });
+        updateProgress();
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const target = document.getElementById(btn.dataset.copy);
+          if (!target) return;
+          const text = target.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = 'Đã copy!';
+            setTimeout(() => { btn.textContent = orig; }, 1400);
+          } catch (_) {
+            const range = document.createRange();
+            range.selectNodeContents(target);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        });
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

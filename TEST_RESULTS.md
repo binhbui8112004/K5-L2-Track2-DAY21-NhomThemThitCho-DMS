@@ -196,3 +196,17 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Group g03 exports and Windows validation (2026-12-08)
+
+| Check | Result |
+|---|---|
+| ZIP inspection | 6 `before` and 2 `overlap` ZIPs; each contains only `annotations.xml`; no populated `<owner>` or `<assignee>` values found. |
+| `normalize` before | 1,440 states, 5 events, 600 landmarks, 12 faces; all 3 clips and 12 images mapped; 0 normalization issues. |
+| `check` before | 7 review requests (2 `EVENT_DURATION`, 5 `VISIBILITY_MIN`), 0 blockers/errors. Human review is still required; accuracy is not evaluated. |
+| `normalize` overlap | 480 states, 2 events, 150 landmarks, 3 faces; expected note that other clips/images are not in the independent c1 export. |
+| `python -m dms_lab preflight --cvat off` | 24 checks, 0 FAIL, 5 WARN (FFmpeg/ffprobe unavailable; three prepared markers absent). |
+| `python -X utf8 -m pytest -q` | 78 passed, 7 skipped. Plain `python -m pytest -q` had one Windows `cp1252` decoding failure in `test_report_html_escapes`; UTF-8 mode passed. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS; offline fixtures only, not a live CVAT result. |
+
+This is a before-export validation only. Human review, corrected `after` exports, overlap comparison against `after`, final QC, submission packaging, and GitHub tagging remain pending.
