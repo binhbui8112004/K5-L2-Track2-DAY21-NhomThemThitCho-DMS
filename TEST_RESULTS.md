@@ -201,12 +201,14 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 
 | Check | Result |
 |---|---|
-| ZIP inspection | 6 `before` and 2 `overlap` ZIPs; each contains only `annotations.xml`; no populated `<owner>` or `<assignee>` values found. |
-| `normalize` before | 1,440 states, 5 events, 600 landmarks, 12 faces; all 3 clips and 12 images mapped; 0 normalization issues. |
-| `check` before | 7 review requests (2 `EVENT_DURATION`, 5 `VISIBILITY_MIN`), 0 blockers/errors. Human review is still required; accuracy is not evaluated. |
-| `normalize` overlap | 480 states, 2 events, 150 landmarks, 3 faces; expected note that other clips/images are not in the independent c1 export. |
+| ZIP inspection | 6 `before`, 6 `after`, and 2 `overlap` ZIPs; each contains only `annotations.xml`; no populated `<owner>` or `<assignee>` values found. |
+| `normalize` before / after | Both: 1,440 states, 5 events, 600 landmarks, 12 faces; all 3 clips and 12 images mapped; 0 normalization issues. |
+| `check` after | 7 review requests (2 `EVENT_DURATION`, 5 `VISIBILITY_MIN`), 0 blockers/errors. All seven IDs have a decision and evidence in `qc/review_log.csv`; all are marked `false_positive`. |
+| Before-to-after comparison | States: 1,440 frames, 0 error rate; events: TP=3, FP=0, FN=0, F1=1.0; landmarks: 600 expected, 0 point errors, NME=0.00008228. |
+| c1 overlap agreement | 480 state frames, 0 frame error rate; 1 event TP and F1=1.0; 150 landmark points, 0 point errors, NME=0.0040031. This is annotator agreement, not accuracy. |
+| QC form and decision | Reviewer-supplied form: 54/54 rows pass; all 7 review flags marked `false_positive` with decisions/evidence. QC tool: Release before and after (0 confirmed errors; sample sizes 1,440 states, 600 landmarks, 5 events per pass). |
 | `python -m dms_lab preflight --cvat off` | 24 checks, 0 FAIL, 5 WARN (FFmpeg/ffprobe unavailable; three prepared markers absent). |
-| `python -X utf8 -m pytest -q` | 78 passed, 7 skipped. Plain `python -m pytest -q` had one Windows `cp1252` decoding failure in `test_report_html_escapes`; UTF-8 mode passed. |
+| `python -m pytest -q` | 78 passed, 7 skipped. |
 | `python -m dms_lab demo rehearse --mode offline` | PASS; offline fixtures only, not a live CVAT result. |
 
-This is a before-export validation only. Human review, corrected `after` exports, overlap comparison against `after`, final QC, submission packaging, and GitHub tagging remain pending.
+QC Release is for this checked sample only; it is not a product/Euro NCAP claim. Group `submission/README.md` and `submission/report.md`, sanitized packaging, and the `day21-submission` tag remain pending.

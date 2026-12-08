@@ -9,58 +9,35 @@
         "mutable": false,
         "input_type": "select",
         "default_value": "driver",
-        "values": [
-          "driver",
-          "passenger"
-        ]
+        "values": ["driver", "passenger"]
       },
       {
         "name": "driver_id",
         "mutable": false,
         "input_type": "text",
         "default_value": "",
-        "values": [
-          ""
-        ]
+        "values": [""]
       },
       {
         "name": "eye_left",
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "open",
-          "half",
-          "closed",
-          "occluded"
-        ]
+        "values": ["unknown", "open", "half", "closed", "occluded"]
       },
       {
         "name": "eye_right",
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "open",
-          "half",
-          "closed",
-          "occluded"
-        ]
+        "values": ["unknown", "open", "half", "closed", "occluded"]
       },
       {
         "name": "eye",
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "open",
-          "half",
-          "closed",
-          "occluded"
-        ]
+        "values": ["unknown", "open", "half", "closed", "occluded"]
       },
       {
         "name": "mouth",
@@ -81,14 +58,7 @@
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "front",
-          "left",
-          "right",
-          "down",
-          "up"
-        ]
+        "values": ["unknown", "front", "left", "right", "down", "up"]
       },
       {
         "name": "gaze",
@@ -127,42 +97,28 @@
         "mutable": true,
         "input_type": "checkbox",
         "default_value": "false",
-        "values": [
-          "false"
-        ]
+        "values": ["false"]
       },
       {
         "name": "yawn_event",
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "true",
-          "false"
-        ]
+        "values": ["unknown", "true", "false"]
       },
       {
         "name": "eyes_closed_event",
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "true",
-          "false"
-        ]
+        "values": ["unknown", "true", "false"]
       },
       {
         "name": "phone_event",
         "mutable": true,
         "input_type": "select",
         "default_value": "unknown",
-        "values": [
-          "unknown",
-          "true",
-          "false"
-        ]
+        "values": ["unknown", "true", "false"]
       }
     ]
   }
