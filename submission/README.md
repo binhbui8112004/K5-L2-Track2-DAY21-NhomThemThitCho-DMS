@@ -44,9 +44,9 @@ python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| A — Bảo Long | Nhóm trưởng, Annotator c1, Reviewer/Adjudicator | Gán clip c1 + ảnh thật LaPa, review flag (`qc/review_log.csv`), phân xử bất đồng c1, điền `qc/qc_form.csv`, nộp bài LMS. |
-| B — Bình | Annotator c2, Data Engineer / QC | Gán clip c2, làm sạch ZIP, gom ZIP chạy `normalize`/`check`/`compare`/`qc`, đóng gói `submission/` và gắn tag `day21-submission`. |
-| C — Ngọc | Annotator c3, Report | Gán clip c3, sửa lỗi sau review, viết `submission/report.md` và `submission/README.md`. |
-| D — Hưng | Annotator độc lập c1 (-r2), Hỗ trợ QC | Gán độc lập clip c1 + 3 ảnh tổng hợp (`-r2`), đối chiếu phân xử bất đồng c1 với A, tổng hợp ca khó cho báo cáo. |
+| 2A202603297 — Nguyễn Công Bảo Long | Nhóm trưởng, Annotator c1, Reviewer/Adjudicator | Gán clip c1 + ảnh thật LaPa, review flag (`qc/review_log.csv`), phân xử bất đồng c1, điền `qc/qc_form.csv`, nộp bài LMS. |
+| 2A202603260 — Bùi Quốc Bình | Annotator c2, Data Engineer / QC | Gán clip c2, làm sạch ZIP, gom ZIP chạy `normalize`/`check`/`compare`/`qc`, đóng gói `submission/` và gắn tag `day21-submission`. |
+| 2A202603236 — Nguyễn Thị Ngọc | Annotator c3, Report | Gán clip c3, sửa lỗi sau review, viết `submission/report.md` và `submission/README.md`. |
+| 2A202603259 — Phạm Võ Quang Hưng  | Annotator độc lập c1 (-r2), Hỗ trợ QC | Gán độc lập clip c1 + 3 ảnh tổng hợp (`-r2`), đối chiếu phân xử bất đồng c1 với A, tổng hợp ca khó cho báo cáo. |
 
 Ảnh, video, `.env`, token CVAT và gói đề không được đưa lên repo.
